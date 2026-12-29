@@ -1,20 +1,21 @@
 # Silvester 2026 – Feuerwerkskatalog
 
-Interaktiver Feuerwerkskatalog für Silvester 2026/27 in Deutschland: **841 Angebote von 14 Händlern** als eine eigenständige, offline nutzbare HTML-Datei.
+Immersiver Feuerwerkskatalog für Silvester 2026/27 in Deutschland: **841 Angebote von 14 Händlern** als eine eigenständige, offline nutzbare HTML-Datei.
 
 **Live-Seite:** https://rian2acc.github.io/fireworks/
 
 ## Was die Seite kann
 
-- **Live-Bühne:** Artikel per Mauszeiger, Tastatur oder Tippen auf die Bühne holen; die Canvas-Vorschau spielt den passenden Effekt zur Kategorie. Vor/Zurück, Pause und „Show starten“.
-- **Vollbild-Show:** bis zu 12 Artikel nacheinander, 6,5 Sekunden pro Artikel, mit Pause, Weiter, Zurück und Fortschrittsbalken. Die eigene Merkliste lässt sich als Show abspielen.
-- **Rasteransicht:** kompakte Poster-Karten als Alternative zu Bühne + Liste.
-- Suche sowie Filter nach Händler, Kategorie, Klasse (F1/F2) und Preis; Schnellfilter (unter 25 €, Batterien, Raketen, F1 ab 12, mit Preisvorteil), entfernbare Filter-Chips und acht Sortierungen.
-- **Preisradar:** die drei größten Preisunterschiede als Balkenvergleich, dazu 51 Vergleichsgruppen mit 119 Angeboten im Vergleichs-Dialog.
-- Merkliste mit Mengen, Gesamtsumme und Schalter für App-/Card-Preise (localStorage).
-- Detailansicht mit kategorieabhängiger Canvas-Effektvorschau, Quellen und bekannten Lücken.
+- **Durchgehendes Vollbild-Canvas:** Raketen, Explosionen und Funkenregen laufen hinter allen Inhalten und färben Hintergrund und Karten kurz mit. Die Partikelzahl passt sich an die Leistung an.
+- **Entdecken:** 18 kuratierte Produkte (zwei pro Kategorie) als bildschirmfüllende Szenen mit Scroll-Snap, scroll-gekoppelter Bewegung und passendem Vollbild-Effekt. Am Ende eine Übersicht mit 841 Angeboten, 14 Händlern und 51 Vergleichen.
+- **Detailansicht:** Antippen öffnet das Produkt mit Shared-Element-Transition; Wischen nach unten oder die Schaltfläche schließt sie. Enthält Preis, Effekt, Kennzahlen, Preisvergleich, Quellen und bekannte Lücken.
+- **Katalog:** Suche, Filter als Bottom Sheet (Händler, Kategorie, Klasse, Preis, Schnellfilter, acht Sortierungen), Filter-Chips und Nachladen in 20er-Schritten.
+- **Vergleich:** 51 Vergleichsgruppen mit 119 Angeboten, Suche, Sortierung und Preisbalken; Antippen eines Angebots öffnet die Detailansicht.
+- **Merkliste:** Mengen, Gesamtsumme, Schalter für App-/Card-Preise, lokale Speicherung (localStorage).
+- **Daten & Sicherheit:** Kennzahlen, Quellen, bekannte Lücken und Regeln als Bottom Sheet.
+- Untere Tab-Leiste (Entdecken, Katalog, Vergleich, Merkliste) mit gleitendem Indikator, URL-Hashes und Zurück-Unterstützung.
 - Eigene SVG-Illustrationen statt Produktfotos.
-- Rücksicht auf `prefers-reduced-motion`: statische Vorschau, Show ohne Automatik, keine Reveal-Animationen.
+- `prefers-reduced-motion`: statisches Hintergrundbild, keine Fläschen- oder Federanimationen, keine schnellen Vollbild-Blitze.
 
 ## Aufbau des Repositories
 
@@ -25,7 +26,7 @@ favicon.ico                     kleines Favicon
 .nojekyll                       verhindert Jekyll-Verarbeitung auf GitHub Pages
 src/body.html                   HTML-Grundgerüst
 src/styles.css                  Gestaltung
-src/js/                         JavaScript in acht Modulen
+src/js/                         JavaScript in elf Modulen
 src/catalog_data.json           konsolidierte Daten (841 Angebote)
 src/build.py                    baut index.html aus den Quellen
 ```
