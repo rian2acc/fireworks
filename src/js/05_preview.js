@@ -15,6 +15,7 @@ class PreviewStage {
     this.frame = this.frame.bind(this);
     if (!this.ctx) return;
     this.makeStars();
+    this.bindResizeObserver();
     let rt = 0;
     window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (!this.active) return; const before = this.w + 'x' + this.h; this.resize(); if (before !== this.w + 'x' + this.h) { if (this.reduced) this.drawStatic(); else if (this.paused) this.render(); } }, 140); }, { passive: true });
   }
@@ -34,6 +35,20 @@ class PreviewStage {
     const rnd = mulberry32(4242);
     this.stars = [];
     for (let i = 0; i < 34; i++) this.stars.push({ x: rnd(), y: rnd() * 0.78, r: 0.4 + rnd() * 1.1, a: 0.18 + rnd() * 0.55, sp: 0.6 + rnd() * 1.6, ph: rnd() * 6.28, c: rnd() < 0.2 ? '#7dd3fc' : (rnd() < 0.25 ? '#ffe3a3' : '#ffffff') });
+  }
+  bindResizeObserver() {
+    if (!('ResizeObserver' in window) || !this.canvas) return;
+    if (this._ro) this._ro.disconnect();
+    this._ro = new ResizeObserver(() => {
+      if (!this.active) return;
+      const r = this.canvas.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return;
+      const nw = Math.max(1, Math.round(r.width)), nh = Math.max(1, Math.round(r.height));
+      if (nw === this.w && nh === this.h) return;
+      this.resize();
+      if (this.reduced) this.drawStatic(); else if (this.paused) this.render();
+    });
+    this._ro.observe(this.canvas);
   }
   setItem(item) {
     this.item = item;
@@ -75,6 +90,7 @@ class PreviewStage {
   stopLoop() { if (this.raf) cancelAnimationFrame(this.raf); this.raf = 0; }
   frame(now) {
     if (!this.active || this.paused || this.reduced) { this.raf = 0; return; }
+    if (this.canvas && this.canvas.clientWidth > 1 && Math.abs(this.canvas.clientWidth - this.w) > 1) this.resize();
     let dt = (now - this.last) / 1000;
     this.last = now;
     if (!isFinite(dt) || dt <= 0) dt = 0.016;

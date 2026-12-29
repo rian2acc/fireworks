@@ -4,13 +4,13 @@
    ========================================================================== */
 const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 let prefersReduced = motionQuery.matches;
-let hero = null;
 
 function visibleOverlay() { return document.querySelector('.overlay:not([hidden])'); }
 function closeTopOverlay() {
   if (detailEls.overlay && !detailEls.overlay.hidden) { closeDetail(); return; }
   if (listEls.overlay && !listEls.overlay.hidden) { closeList(); return; }
-  if (cmpEls.overlay && !cmpEls.overlay.hidden) { closeCompare(); }
+  if (cmpEls.overlay && !cmpEls.overlay.hidden) { closeCompare(); return; }
+  if (typeof cinemaState !== 'undefined' && cinemaState.open) { closeCinema(); }
 }
 function trapFocus(e) {
   const ov = visibleOverlay();
@@ -27,20 +27,24 @@ function trapFocus(e) {
 }
 function onMotionChange(e) {
   prefersReduced = !!e.matches;
-  if (hero) hero.setReduced(prefersReduced);
   if (prefersReduced) $$('.reveal').forEach(n => n.classList.add('is-visible'));
-  if (preview) preview.setReduced(prefersReduced);
-  if (detailEls.overlay && !detailEls.overlay.hidden) updatePreviewUI();
+  if (typeof syncStageActivity === 'function') syncStageActivity();
+  if (typeof onCinemaMotionChange === 'function') onCinemaMotionChange();
+  if (preview) {
+    preview.setReduced(prefersReduced);
+    if (detailEls.overlay && !detailEls.overlay.hidden) updatePreviewUI();
+  }
 }
 function initScrollUI() {
-  const bar = $('#scrollProgress'), top = $('#backTop');
+  const bar = $('#scrollProgress'), top = $('#backTop'), header = $('.site-header');
   let raf = 0;
   const update = () => {
     const doc = document.documentElement;
     const max = doc.scrollHeight - window.innerHeight;
     const p = max > 0 ? clamp(window.scrollY / max, 0, 1) : 0;
     if (bar) bar.style.width = (p * 100).toFixed(2) + '%';
-    if (top) top.classList.toggle('is-visible', window.scrollY > 620);
+    if (top) top.classList.toggle('is-visible', window.scrollY > 700);
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 8);
   };
   window.addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
   window.addEventListener('resize', update, { passive: true });
@@ -52,59 +56,44 @@ function initReveal() {
   if (prefersReduced || !('IntersectionObserver' in window)) { els.forEach(n => n.classList.add('is-visible')); return; }
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-  }, { threshold: 0.06, rootMargin: '0px 0px -5% 0px' });
+  }, { threshold: 0.04, rootMargin: '0px 0px -4% 0px' });
   els.forEach(n => io.observe(n));
 }
-function initGridEvents() {
-  el.grid.addEventListener('click', e => {
-    const bm = e.target.closest('[data-bookmark]');
-    if (bm) { e.preventDefault(); toggleListItem(bm.dataset.bookmark); return; }
-    const od = e.target.closest('[data-open-detail]');
-    if (od) { openDetail(od.dataset.openDetail); return; }
-    const card = e.target.closest('.card[data-card]');
-    if (card) openDetail(card.dataset.card);
+function isTypingTarget(t) {
+  if (!t || !t.tagName) return false;
+  const tag = t.tagName.toLowerCase();
+  return tag === 'input' || tag === 'textarea' || tag === 'select' || t.isContentEditable;
+}
+function initShortcuts() {
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      if (visibleOverlay()) { e.preventDefault(); closeTopOverlay(); return; }
+      const q = $('#searchInput');
+      if (q && document.activeElement === q && q.value) {
+        q.value = '';
+        state.query = '';
+        applyFilters();
+      }
+      return;
+    }
+    if (e.key === 'Tab') { trapFocus(e); return; }
+    if (e.key === '/' && !visibleOverlay() && !isTypingTarget(e.target) && !e.metaKey && !e.ctrlKey && !e.altKey) {
+      e.preventDefault();
+      const q = $('#searchInput');
+      if (q) { q.focus(); q.select(); }
+    }
   });
-  // Weicher Licht-Spot unter dem Zeiger (nur Maus/Stift mit Hover, nicht bei reduzierter Bewegung)
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    let raf = 0, pending = null;
-    el.grid.addEventListener('pointermove', e => {
-      if (prefersReduced || e.pointerType === 'touch') return;
-      const card = e.target.closest('.card');
-      if (!card) return;
-      pending = { card, x: e.clientX, y: e.clientY };
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        raf = 0;
-        if (!pending) return;
-        const r = pending.card.getBoundingClientRect();
-        pending.card.style.setProperty('--mx', Math.round(pending.x - r.left) + 'px');
-        pending.card.style.setProperty('--my', Math.round(pending.y - r.top) + 'px');
-        pending = null;
-      });
-    });
-  }
 }
 function initApp() {
   initCatalog();
+  initShowcase();
+  initCinema();
   initList();
   initDetail();
   initCompare();
-  const heroCanvas = $('#heroCanvas');
-  const heroSection = $('.hero');
-  if (heroCanvas && heroSection) {
-    hero = new HeroFireworks(heroCanvas, heroSection);
-    hero.setReduced(prefersReduced);
-  }
-  initGridEvents();
   initScrollUI();
   initReveal();
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      if (visibleOverlay()) { e.preventDefault(); closeTopOverlay(); }
-      return;
-    }
-    if (e.key === 'Tab') trapFocus(e);
-  });
+  initShortcuts();
   if (motionQuery.addEventListener) motionQuery.addEventListener('change', onMotionChange);
   else if (motionQuery.addListener) motionQuery.addListener(onMotionChange);
   // :active auf iOS/Touch zuverlässig auslösen

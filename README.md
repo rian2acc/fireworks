@@ -6,24 +6,28 @@ Interaktiver Feuerwerkskatalog für Silvester 2026/27 in Deutschland: **841 Ange
 
 ## Was die Seite kann
 
-- Suche sowie Filter nach Händler, Kategorie, Klasse (F1/F2) und Preis
-- Acht Sortierungen und schrittweises Nachladen
-- Preisvergleich: 51 Produkte bei mehreren Händlern (119 Angebote)
-- Merkliste mit Mengen, Gesamtsumme und Schalter für App-/Card-Preise (localStorage)
-- Detailansicht mit kategorieabhängiger Canvas-Effektvorschau, Quellen und bekannten Lücken
-- Eigene SVG-Illustrationen statt Produktfotos
-- Rücksicht auf `prefers-reduced-motion`
+- **Live-Bühne:** Artikel per Mauszeiger, Tastatur oder Tippen auf die Bühne holen; die Canvas-Vorschau spielt den passenden Effekt zur Kategorie. Vor/Zurück, Pause und „Show starten“.
+- **Vollbild-Show:** bis zu 12 Artikel nacheinander, 6,5 Sekunden pro Artikel, mit Pause, Weiter, Zurück und Fortschrittsbalken. Die eigene Merkliste lässt sich als Show abspielen.
+- **Rasteransicht:** kompakte Poster-Karten als Alternative zu Bühne + Liste.
+- Suche sowie Filter nach Händler, Kategorie, Klasse (F1/F2) und Preis; Schnellfilter (unter 25 €, Batterien, Raketen, F1 ab 12, mit Preisvorteil), entfernbare Filter-Chips und acht Sortierungen.
+- **Preisradar:** die drei größten Preisunterschiede als Balkenvergleich, dazu 51 Vergleichsgruppen mit 119 Angeboten im Vergleichs-Dialog.
+- Merkliste mit Mengen, Gesamtsumme und Schalter für App-/Card-Preise (localStorage).
+- Detailansicht mit kategorieabhängiger Canvas-Effektvorschau, Quellen und bekannten Lücken.
+- Eigene SVG-Illustrationen statt Produktfotos.
+- Rücksicht auf `prefers-reduced-motion`: statische Vorschau, Show ohne Automatik, keine Reveal-Animationen.
 
 ## Aufbau des Repositories
 
 ```
-index.html              fertige Seite (eine Datei, alles inline, offline nutzbar)
+index.html                      fertige Seite (eine Datei, alles inline, offline nutzbar)
 silvester-feuerwerk-2026.html   gleicher Inhalt unter dem ursprünglichen Dateinamen
-src/body.html           HTML-Grundgerüst
-src/styles.css          Gestaltung
-src/js/                 JavaScript in acht Modulen
-src/catalog_data.json   konsolidierte Daten (841 Angebote)
-src/build.py            baut index.html aus den Quellen
+favicon.ico                     kleines Favicon
+.nojekyll                       verhindert Jekyll-Verarbeitung auf GitHub Pages
+src/body.html                   HTML-Grundgerüst
+src/styles.css                  Gestaltung
+src/js/                         JavaScript in acht Modulen
+src/catalog_data.json           konsolidierte Daten (841 Angebote)
+src/build.py                    baut index.html aus den Quellen
 ```
 
 ## Seite lokal bauen

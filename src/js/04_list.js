@@ -13,10 +13,15 @@ const listEls = {
 };
 let listReturnFocus = null;
 
-function showOverlay(overlay) { overlay.hidden = false; document.body.classList.add('no-scroll'); }
+function showOverlay(overlay) {
+  overlay.hidden = false;
+  document.body.classList.add('no-scroll');
+  if (typeof syncStageActivity === 'function') syncStageActivity();
+}
 function hideOverlay(overlay) {
   overlay.hidden = true;
   if (!document.querySelector('.overlay:not([hidden])')) document.body.classList.remove('no-scroll');
+  if (typeof syncStageActivity === 'function') syncStageActivity();
 }
 function showToast(msg) {
   const t = $('#toast');
@@ -102,9 +107,11 @@ function changeQty(id, delta) {
 function updateListUI() {
   let totalQty = 0;
   for (const e of list) totalQty += e.qty;
-  if (el.listCountHeader) el.listCountHeader.textContent = String(totalQty);
+  const badge = document.getElementById('listCountHeader');
+  if (badge) badge.textContent = String(totalQty);
   if (listEls.openBtn) listEls.openBtn.setAttribute('aria-label', `Merkliste öffnen (${totalQty} ${plural(totalQty, 'Artikel', 'Artikel')})`);
   syncBookmarkButtons();
+  if (typeof syncStageBookmark === 'function') syncStageBookmark();
   renderListDrawer();
 }
 
@@ -151,8 +158,8 @@ function renderListDrawer() {
     listEls.body.innerHTML = `<div class="drawer-empty">
       <div class="empty-icon" aria-hidden="true">${ICON.bookmark}</div>
       <h3>Noch ganz leer.</h3>
-      <p>Tippe auf das Lesezeichen einer Karte, um Feuerwerk für Silvester zu sammeln. Die Gesamtsumme wird automatisch berechnet.</p>
-      <button class="btn btn-gold" type="button" data-goto-catalog>Zum Katalog</button>
+      <p>Tippe auf das Lesezeichen eines Artikels, um Feuerwerk für Silvester zu sammeln. Die Gesamtsumme wird automatisch berechnet.</p>
+      <button class="btn btn-primary" type="button" data-goto-catalog>Zur Bühne</button>
     </div>`;
     listEls.foot.hidden = true;
     return;
@@ -214,10 +221,21 @@ function initList() {
       closeList();
       const k = document.getElementById('katalog');
       if (k) k.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' });
+      const s = document.getElementById('searchInput');
+      if (s) setTimeout(() => { try { s.focus({ preventScroll: true }); } catch (err) { /* egal */ } }, 350);
       return;
     }
     const od = e.target.closest('[data-open-detail]');
     if (od) { const id = od.dataset.openDetail; closeList(); if (typeof openDetail === 'function') openDetail(id); }
+  });
+  const showBtn = document.getElementById('listShowBtn');
+  if (showBtn) showBtn.addEventListener('click', () => {
+    const items = list.map(entry => ITEM_BY_ID.get(entry.id)).filter(Boolean);
+    if (!items.length) return;
+    const focusBack = listReturnFocus;
+    closeList();
+    if (typeof openCinema === 'function') openCinema(items);
+    if (focusBack) cinemaReturnFocus = focusBack;
   });
   updateListUI();
 }

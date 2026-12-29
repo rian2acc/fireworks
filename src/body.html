@@ -4,253 +4,296 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#05070f">
-<meta name="description" content="Interaktiver Feuerwerkskatalog für Silvester 2026: 841 Angebote von 14 Händlern in Deutschland – mit Effektbeschreibungen, Preisvergleich, Filter, Merkliste und transparenten Quellen.">
-<title>Silvester 2026 – Der interaktive Feuerwerkskatalog</title>
+<meta name="theme-color" content="#0a0b0d">
+<meta name="description" content="Silvester 2026: 841 Feuerwerksangebote von 14 Händlern als interaktive Live-Bühne – Effekt auswählen, Preise vergleichen, Merkliste und Show-Modus.">
+<title>Silvester 2026 – Feuerwerkskatalog mit Live-Bühne</title>
 <style>
 /*__CSS__*/
 </style>
 </head>
 <body>
-<a class="skip-link" href="#katalog">Zum Katalog springen</a>
+<a class="skip-link" href="#katalog">Zur Live-Bühne springen</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
 <header class="site-header" id="top">
   <div class="header-inner">
     <a class="brand" href="#top" aria-label="Silvester 2026 – zum Seitenanfang">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.2c.7 6.2 4 9.5 10.2 10.2v1.2c-6.2.7-9.5 4-10.2 10.2h-1.2C10.1 16.6 6.8 13.3.6 12.6v-1.2C6.8 10.7 10.1 7.4 10.8 1.2H12Z"/></svg></span>
-      <span class="brand-text"><span class="brand-title">Silvester</span><span class="brand-sub">Katalog 2026/27</span></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.6 5.8 3.7 8.9 9.5 9.5v1c-5.8.6-8.9 3.7-9.5 9.5h-1c-.6-5.8-3.7-8.9-9.5-9.5v-1c5.8-.6 8.9-3.7 9.5-9.5h1Z"/></svg></span>
+      <span class="brand-word">SILVESTER <span>2026</span></span>
     </a>
     <nav class="main-nav" aria-label="Hauptnavigation">
-      <a href="#katalog">Katalog</a>
-      <a href="#preisvergleich-teaser" data-open-compare>Preisvergleich</a>
+      <a href="#katalog">Bühne</a>
+      <a href="#preisvergleich">Preisradar</a>
       <a href="#sicherheit">Sicherheit</a>
-      <a href="#transparenz">Transparenz</a>
+      <a href="#transparenz">Daten &amp; Quellen</a>
     </nav>
     <div class="header-actions">
-      <button class="btn btn-ghost btn-compare" type="button" data-open-compare aria-label="Preisvergleich öffnen">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3.2 3.2 0 0 0 6 0L5 7Zm14 0-3 6a3.2 3.2 0 0 0 6 0l-3-6Z"/></svg>
-        <span>Vergleich</span>
-      </button>
-      <button class="btn btn-gold btn-list" id="openListBtn" type="button" aria-label="Merkliste öffnen">
+      <button class="head-link" type="button" data-open-compare>Preisvergleich</button>
+      <button class="btn btn-primary btn-list" id="openListBtn" type="button" aria-label="Merkliste öffnen">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 17.2 6.5 21V4.5Z"/></svg>
-        <span>Merkliste</span>
+        <span class="btn-list-label">Merkliste</span>
         <span class="count-badge" id="listCountHeader">0</span>
       </button>
     </div>
   </div>
   <nav class="mobile-nav" aria-label="Bereichsnavigation">
-    <a href="#katalog">Katalog</a>
-    <a href="#preisvergleich-teaser" data-open-compare>Preisvergleich</a>
+    <a href="#katalog">Bühne</a>
+    <a href="#preisvergleich">Preisradar</a>
     <a href="#sicherheit">Sicherheit</a>
-    <a href="#transparenz">Transparenz</a>
+    <a href="#transparenz">Daten &amp; Quellen</a>
   </nav>
 </header>
 
 <main id="main">
-  <section class="hero" id="start" aria-labelledby="heroTitle">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <canvas id="heroCanvas" aria-hidden="true"></canvas>
-    <div class="hero-scrim" aria-hidden="true"></div>
-    <svg class="hero-skyline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-      <g fill="#04060c">
-        <rect x="0" y="104" width="58" height="56"/><rect x="62" y="76" width="38" height="84"/><rect x="76" y="54" width="10" height="24"/>
-        <rect x="108" y="92" width="52" height="68"/><polygon points="134,58 148,92 120,92"/>
-        <rect x="168" y="110" width="44" height="50"/><rect x="220" y="68" width="34" height="92"/><rect x="230" y="46" width="14" height="24"/>
-        <rect x="262" y="84" width="56" height="76"/><rect x="276" y="64" width="28" height="22"/>
-        <rect x="326" y="100" width="40" height="60"/><rect x="374" y="60" width="30" height="100"/><rect x="384" y="38" width="10" height="24"/>
-        <rect x="412" y="88" width="58" height="72"/><rect x="478" y="104" width="36" height="56"/>
-        <rect x="522" y="70" width="46" height="90"/><rect x="534" y="46" width="22" height="26"/><rect x="542" y="22" width="6" height="26"/>
-        <rect x="576" y="96" width="52" height="64"/><rect x="636" y="80" width="34" height="80"/><rect x="678" y="108" width="48" height="52"/>
-        <rect x="734" y="64" width="40" height="96"/><rect x="746" y="42" width="16" height="24"/><rect x="752" y="18" width="4" height="26"/>
-        <rect x="782" y="90" width="56" height="70"/><rect x="846" y="72" width="34" height="88"/><rect x="888" y="100" width="46" height="60"/>
-        <rect x="942" y="82" width="44" height="78"/><rect x="952" y="58" width="24" height="26"/><rect x="960" y="34" width="8" height="26"/>
-        <rect x="994" y="106" width="54" height="54"/><rect x="1056" y="74" width="38" height="86"/><rect x="1070" y="50" width="10" height="26"/>
-        <rect x="1102" y="94" width="50" height="66"/><rect x="1160" y="66" width="34" height="94"/><rect x="1170" y="44" width="14" height="24"/>
-        <rect x="1202" y="102" width="60" height="58"/><rect x="1270" y="84" width="42" height="76"/><rect x="1282" y="60" width="18" height="26"/>
-        <rect x="1320" y="98" width="52" height="62"/><rect x="1380" y="72" width="34" height="88"/><rect x="1422" y="108" width="30" height="52"/>
-      </g>
-      <g fill="#f6c667" opacity=".34">
-        <rect x="70" y="86" width="4" height="7"/><rect x="84" y="98" width="4" height="7"/><rect x="118" y="102" width="5" height="7"/><rect x="140" y="114" width="5" height="7"/>
-        <rect x="230" y="80" width="5" height="8"/><rect x="240" y="96" width="5" height="8"/><rect x="230" y="112" width="5" height="8"/><rect x="240" y="128" width="5" height="8"/>
-        <rect x="276" y="96" width="5" height="7"/><rect x="292" y="96" width="5" height="7"/><rect x="276" y="112" width="5" height="7"/><rect x="292" y="112" width="5" height="7"/>
-        <rect x="384" y="74" width="5" height="8"/><rect x="386" y="92" width="5" height="8"/><rect x="384" y="110" width="5" height="8"/><rect x="386" y="128" width="5" height="8"/>
-        <rect x="534" y="84" width="5" height="7"/><rect x="548" y="84" width="5" height="7"/><rect x="534" y="100" width="5" height="7"/><rect x="548" y="100" width="5" height="7"/><rect x="534" y="118" width="5" height="7"/>
-        <rect x="744" y="76" width="5" height="8"/><rect x="756" y="76" width="5" height="8"/><rect x="744" y="94" width="5" height="8"/><rect x="756" y="94" width="5" height="8"/><rect x="744" y="112" width="5" height="8"/><rect x="756" y="112" width="5" height="8"/>
-        <rect x="860" y="86" width="5" height="7"/><rect x="860" y="104" width="5" height="7"/><rect x="904" y="112" width="5" height="7"/>
-        <rect x="956" y="72" width="5" height="8"/><rect x="968" y="72" width="5" height="8"/><rect x="956" y="90" width="5" height="8"/><rect x="968" y="90" width="5" height="8"/><rect x="956" y="108" width="5" height="8"/>
-        <rect x="1068" y="88" width="5" height="7"/><rect x="1078" y="88" width="5" height="7"/><rect x="1068" y="106" width="5" height="7"/><rect x="1078" y="106" width="5" height="7"/>
-        <rect x="1172" y="78" width="5" height="8"/><rect x="1178" y="96" width="5" height="8"/><rect x="1172" y="114" width="5" height="8"/>
-        <rect x="1284" y="74" width="5" height="7"/><rect x="1294" y="74" width="5" height="7"/><rect x="1284" y="92" width="5" height="7"/><rect x="1294" y="92" width="5" height="7"/>
-        <rect x="1334" y="110" width="5" height="7"/><rect x="1392" y="84" width="5" height="8"/><rect x="1396" y="104" width="5" height="8"/>
-      </g>
-    </svg>
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span>Silvester 2026/27 · Deutschland</p>
-        <h1 id="heroTitle">Eine Nacht.<br><em>Ganz viele Funken.</em></h1>
-        <p class="hero-lead">Der interaktive Feuerwerkskatalog für Silvester 2026: <strong>841 Angebote von 14 Händlern</strong> – mit klaren Effektbeschreibungen, ehrlichen Lücken, Preisvergleich und Merkliste. Offline nutzbar, ohne Schnickschnack.</p>
-        <div class="hero-cta">
-          <a class="btn btn-gold" href="#katalog">
-            Katalog entdecken
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15m0 0-6-6m6 6 6-6"/></svg>
-          </a>
-          <button class="btn btn-glass" type="button" data-open-compare>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14M5 7l-3 6a3.2 3.2 0 0 0 6 0L5 7Zm14 0-3 6a3.2 3.2 0 0 0 6 0l-3-6Z"/></svg>
-            Preisvergleich
-          </button>
-        </div>
-        <p class="hero-stand"><span class="dot" aria-hidden="true"></span>Stand 29.12.2026 · Quellen, Lücken und Unsicherheiten offen ausgewiesen</p>
+  <section class="masthead" aria-labelledby="pageTitle">
+    <div class="container masthead-inner">
+      <div class="masthead-lead">
+        <p class="overline"><span class="overline-mark" aria-hidden="true"></span>Feuerwerkskatalog · Saison 2026/27 · Deutschland</p>
+        <h1 id="pageTitle">Silvester <span>2026</span></h1>
+        <p class="masthead-sub">Alle <strong>841 Angebote</strong> von <strong>14 Händlern</strong> – mit Preis, Effektbeschreibung und Quelle. Wähle einen Artikel, und die Bühne zeigt dir, was er kann.</p>
       </div>
-      <div class="hero-facts" aria-label="Wichtige Fakten">
-        <div class="fact"><span class="fact-k">Verkauf F2</span><span class="fact-v">29.–31.12.2026</span></div>
-        <div class="fact"><span class="fact-k">Mindestalter F2</span><span class="fact-v">18 <span>Jahre</span></span></div>
-        <div class="fact"><span class="fact-k">Erfasst</span><span class="fact-v">841 <span>Angebote</span></span></div>
-        <div class="fact"><span class="fact-k">Preisvergleich</span><span class="fact-v">51 <span>Produkte</span></span></div>
+      <dl class="masthead-facts" aria-label="Wichtige Fakten">
+        <div><dt>Verkauf F2</dt><dd>29.–31.12.2026</dd></div>
+        <div><dt>Mindestalter F2</dt><dd>18 Jahre</dd></div>
+        <div><dt>Preisvergleiche</dt><dd>51 Produkte</dd></div>
+        <div><dt>Stand</dt><dd>29.12.2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="explorer reveal" id="katalog" aria-labelledby="explorerTitle">
+    <div class="container">
+      <header class="section-head explorer-head">
+        <div>
+          <p class="section-kicker">Live-Bühne</p>
+          <h2 id="explorerTitle">Der Katalog als Bühne.</h2>
+        </div>
+        <p class="section-lead">Fahre mit der Maus über einen Artikel oder tippe ihn an: Die Bühne spielt den Effekt passend zur Kategorie. Mit <kbd>/</kbd> springst du in die Suche, mit „Show starten“ läuft das Feuerwerk im Vollbild.</p>
+      </header>
+
+      <div class="workspace">
+        <aside class="stage" id="stage" aria-label="Live-Bühne mit Effektvorschau">
+          <div class="stage-screen">
+            <canvas id="stageCanvas" role="img" aria-label="Effektvorschau"></canvas>
+            <div class="stage-bar">
+              <span class="stage-status" id="stageLabel"><i class="live-dot" aria-hidden="true"></i>Bühne · Live-Vorschau</span>
+              <div class="stage-ctl">
+                <button type="button" id="stagePrev" aria-label="Vorheriges Feuerwerk" title="Vorheriges Feuerwerk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+                </button>
+                <button type="button" id="stagePause" aria-pressed="false" aria-label="Vorschau pausieren" title="Vorschau pausieren">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                  <span id="stagePauseText">Pause</span>
+                </button>
+                <button type="button" id="stageNext" aria-label="Nächstes Feuerwerk" title="Nächstes Feuerwerk">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="stage-info" id="stageInfo">
+            <div class="stage-head">
+              <div class="stage-title-wrap">
+                <p class="stage-meta" id="stageMeta">—</p>
+                <h3 class="stage-name" id="stageName">—</h3>
+              </div>
+              <span class="tag" id="stageClass">—</span>
+            </div>
+            <p class="stage-effect" id="stageEffect">—</p>
+            <dl class="stage-facts">
+              <div><dt>Schusszahl</dt><dd id="stageShots">–</dd></div>
+              <div><dt>NEM</dt><dd id="stageNem">–</dd></div>
+              <div><dt>Brenndauer</dt><dd id="stageDuration">–</dd></div>
+            </dl>
+            <div class="stage-buy">
+              <div class="stage-price-wrap">
+                <span class="stage-price" id="stagePrice">—</span>
+                <span class="stage-price-sub" id="stagePriceSub">—</span>
+              </div>
+              <div class="stage-actions">
+                <button class="btn btn-primary btn-sm" id="stageAdd" type="button" aria-pressed="false" aria-label="Zur Merkliste hinzufügen">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4.5A1.5 1.5 0 0 1 8 3h8a1.5 1.5 0 0 1 1.5 1.5V21L12 17.2 6.5 21V4.5Z"/></svg>
+                  <span id="stageAddText">Merken</span>
+                </button>
+                <button class="btn btn-quiet btn-sm" id="stageDetail" type="button">Details</button>
+              </div>
+            </div>
+            <div class="stage-foot">
+              <span class="stage-pos" id="stagePosition">– / –</span>
+              <button class="text-action" id="stageShow" type="button">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+                Show starten
+              </button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="browser">
+          <div class="browser-top">
+            <label class="search" for="searchInput">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+              <span class="sr-only">Suche</span>
+              <input id="searchInput" type="search" placeholder="Produkt, Hersteller, Händler oder Effekt suchen …" autocomplete="off" spellcheck="false" enterkeyhint="search">
+              <kbd aria-hidden="true">/</kbd>
+              <button class="search-clear" id="searchClear" type="button" aria-label="Suche löschen" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+              </button>
+            </label>
+            <button class="filter-toggle" id="filterToggle" type="button" aria-expanded="false" aria-controls="filtersPanel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M8 14v6"/></svg>
+              Filter
+              <span class="filter-count" id="filterCount" hidden>0</span>
+            </button>
+            <label class="sort-wrap" for="sortSelect">
+              <span class="sr-only">Sortierung</span>
+              <select id="sortSelect">
+                <option value="default">Sortierung: Standard</option>
+                <option value="price-asc">Preis: aufsteigend</option>
+                <option value="price-desc">Preis: absteigend</option>
+                <option value="name-asc">Name: A–Z</option>
+                <option value="name-desc">Name: Z–A</option>
+                <option value="shots-desc">Schusszahl: hoch zu niedrig</option>
+                <option value="saving-desc">Größte Ersparnis im Vergleich</option>
+                <option value="per-shot-asc">Preis pro Schuss: niedrig</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="filters-panel" id="filtersPanel" hidden>
+            <div class="filter-block">
+              <span class="filter-label" id="retailerFilterLabel">Händler</span>
+              <div class="chip-scroll" id="retailerChips" role="group" aria-labelledby="retailerFilterLabel"></div>
+            </div>
+            <div class="filter-grid">
+              <div class="filter-block">
+                <span class="filter-label" id="classFilterLabel">Klasse</span>
+                <div class="segmented" id="classFilter" role="group" aria-labelledby="classFilterLabel">
+                  <button type="button" data-class="" aria-pressed="true">Alle</button>
+                  <button type="button" data-class="F1" aria-pressed="false">F1 <small>ab 12</small></button>
+                  <button type="button" data-class="F2" aria-pressed="false">F2 <small>ab 18</small></button>
+                </div>
+              </div>
+              <div class="filter-block">
+                <span class="filter-label">Preis</span>
+                <div class="price-range">
+                  <label class="price-field">von <input id="priceMin" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="0" aria-label="Mindestpreis in Euro"><span aria-hidden="true">€</span></label>
+                  <span class="price-dash" aria-hidden="true">–</span>
+                  <label class="price-field">bis <input id="priceMax" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="300" aria-label="Höchstpreis in Euro"><span aria-hidden="true">€</span></label>
+                </div>
+              </div>
+              <div class="filter-block filter-actions">
+                <button class="text-action" id="resetFilters" type="button" disabled>Alle Filter zurücksetzen</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="cat-tabs-wrap">
+            <div class="cat-tabs" id="categoryTabs" role="group" aria-label="Kategorie"></div>
+          </div>
+
+          <div class="presets-row" id="quickPresets" aria-label="Schnellfilter">
+            <span class="presets-label">Schnell</span>
+            <button type="button" class="preset" data-preset="budget">Unter 25 €</button>
+            <button type="button" class="preset" data-preset="batterie">Batterien</button>
+            <button type="button" class="preset" data-preset="rakete">Raketen</button>
+            <button type="button" class="preset" data-preset="f1">F1 ab 12</button>
+            <button type="button" class="preset" data-preset="compare">Mit Preisvorteil</button>
+          </div>
+
+          <div class="browser-meta">
+            <div class="browser-count">
+              <strong id="resultCount" aria-live="polite">841 Angebote</strong>
+              <span id="catalogMetaRight">Sortierung: Standard</span>
+            </div>
+            <div class="view-toggle" id="viewToggle" role="group" aria-label="Ansicht">
+              <button type="button" data-view="explorer" aria-pressed="true">Bühne + Liste</button>
+              <button type="button" data-view="poster" aria-pressed="false">Raster</button>
+            </div>
+          </div>
+
+          <div class="active-filters" id="activeFilters"></div>
+
+          <noscript><p class="noscript-note">Dieser Katalog braucht JavaScript, damit Suche, Filter, Bühne, Merkliste und Effekt-Vorschau funktionieren. Alle Daten sind in der Datei enthalten; es wird keine Internetverbindung gebraucht.</p></noscript>
+
+          <div class="product-list" id="productList"></div>
+          <div class="poster-grid" id="cardGrid" hidden></div>
+
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="section-kicker">Kein Treffer</p>
+            <h3>Keine Funken gefunden.</h3>
+            <p>Für diese Kombination aus Suche und Filtern gibt es kein Angebot. Setze die Filter zurück oder versuche einen allgemeineren Suchbegriff.</p>
+            <button class="btn btn-primary" id="emptyReset" type="button">Filter zurücksetzen</button>
+          </div>
+
+          <div class="load-more-wrap" id="loadMoreWrap" hidden>
+            <button class="btn btn-quiet" id="loadMoreBtn" type="button">Mehr anzeigen</button>
+            <span class="load-more-info" id="loadMoreInfo"></span>
+          </div>
+
+          <p class="browser-note">Alle Preise in Euro inkl. MwSt. · App-/Card-Preise nur mit dem jeweiligen Programm · Stand 29.12.2026 · Angaben ohne Gewähr, solange der Vorrat reicht.</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section catalog" id="katalog" aria-labelledby="catalogTitle">
+  <section class="radar-section reveal" id="preisvergleich" aria-labelledby="radarTitle">
     <div class="container">
-      <header class="section-head reveal">
+      <header class="radar-head">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span>01 — Sortiment</p>
-          <h2 id="catalogTitle">Finde dein <em>Finale.</em></h2>
+          <p class="section-kicker dark">Preisradar</p>
+          <h2 id="radarTitle">Dasselbe Feuerwerk, anderes Preisschild.</h2>
         </div>
-        <p class="section-lead">Von der 20-Euro-Batterie bis zum großen Verbund: Suche, filtere und vergleiche das komplette veröffentlichte Sortiment für Silvester 2026. Jede Karte zeigt, woher die Angaben stammen – und was unbekannt ist.</p>
-      </header>
-
-      <aside class="compare-banner reveal" id="preisvergleich-teaser" aria-label="Preisvergleich">
-        <div class="compare-banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 7h14M5 7l-3 6a3.2 3.2 0 0 0 6 0L5 7Zm14 0-3 6a3.2 3.2 0 0 0 6 0l-3-6Z"/></svg></div>
-        <div>
-          <strong>Dasselbe Feuerwerk, anderes Preisschild.</strong>
+        <div class="radar-intro">
           <p id="compareBannerText">51 Produkte gibt es bei mehreren Händlern – mit bis zu 20,00 € Preisunterschied. Gleicher Hersteller, gleicher Name, gleiche Schusszahl.</p>
+          <button class="btn btn-dark" type="button" data-open-compare>Alle Vergleiche öffnen</button>
         </div>
-        <button class="btn btn-outline" type="button" data-open-compare>Alle Vergleiche ansehen</button>
-      </aside>
-
-      <div class="filter-panel reveal" role="search" aria-label="Katalog durchsuchen und filtern">
-        <div class="filter-top">
-          <label class="search-wrap" for="searchInput">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
-            <span class="sr-only">Suche</span>
-            <input id="searchInput" type="search" placeholder="Produkt, Hersteller, Händler oder Effekt suchen …" autocomplete="off" spellcheck="false" enterkeyhint="search">
-            <button class="search-clear" id="searchClear" type="button" aria-label="Suche löschen" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-          </label>
-          <label class="select-wrap" for="sortSelect">
-            <span class="sr-only">Sortierung</span>
-            <select id="sortSelect">
-              <option value="default">Sortierung: Standard</option>
-              <option value="price-asc">Preis: aufsteigend</option>
-              <option value="price-desc">Preis: absteigend</option>
-              <option value="name-asc">Name: A–Z</option>
-              <option value="name-desc">Name: Z–A</option>
-              <option value="shots-desc">Schusszahl: hoch zu niedrig</option>
-              <option value="saving-desc">Größte Ersparnis im Vergleich</option>
-              <option value="per-shot-asc">Preis pro Schuss: niedrig</option>
-            </select>
-          </label>
-        </div>
-        <div class="filter-row">
-          <span class="filter-label" id="retailerFilterLabel">Händler</span>
-          <div class="chip-scroll" id="retailerChips" role="group" aria-labelledby="retailerFilterLabel"></div>
-        </div>
-        <div class="filter-row">
-          <span class="filter-label" id="categoryFilterLabel">Kategorie</span>
-          <div class="chip-scroll" id="categoryChips" role="group" aria-labelledby="categoryFilterLabel"></div>
-        </div>
-        <div class="filter-bottom">
-          <div class="filter-inline">
-            <span class="filter-label" id="classFilterLabel">Klasse</span>
-            <div class="segmented" id="classFilter" role="group" aria-labelledby="classFilterLabel">
-              <button type="button" data-class="" aria-pressed="true">Alle</button>
-              <button type="button" data-class="F1" aria-pressed="false">F1 <small>ab 12</small></button>
-              <button type="button" data-class="F2" aria-pressed="false">F2 <small>ab 18</small></button>
-            </div>
-          </div>
-          <div class="filter-inline">
-            <span class="filter-label">Preis</span>
-            <label class="price-field">von <span aria-hidden="true">€</span><input id="priceMin" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="0" aria-label="Mindestpreis in Euro"></label>
-            <span class="price-dash" aria-hidden="true">–</span>
-            <label class="price-field">bis <span aria-hidden="true">€</span><input id="priceMax" type="number" min="0" max="300" step="1" inputmode="numeric" placeholder="300" aria-label="Höchstpreis in Euro"></label>
-          </div>
-          <div class="filter-result">
-            <span id="resultCount" aria-live="polite">841 Angebote</span>
-            <button class="link-btn" id="resetFilters" type="button" disabled>Filter zurücksetzen</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="catalog-meta reveal">
-        <span id="catalogMetaLeft">Alle Preise in Euro inkl. MwSt. · App-/Card-Preise nur mit dem jeweiligen Programm · Stand 29.12.2026</span>
-        <span id="catalogMetaRight">Sortiert nach: Standard</span>
-      </div>
-
-      <noscript><p style="padding:18px;border:1px solid rgba(255,255,255,.15);border-radius:14px">Dieser Katalog braucht JavaScript, damit Suche, Filter, Merkliste und Effekt-Vorschau funktionieren. Die Daten sind in der Datei enthalten; es wird keine Internetverbindung gebraucht.</p></noscript>
-
-      <div class="card-grid" id="cardGrid"></div>
-
-      <div class="empty-state" id="emptyState" hidden>
-        <div class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6M8.5 11h5"/></svg></div>
-        <h3>Keine Funken gefunden.</h3>
-        <p>Für diese Kombination aus Suche und Filtern gibt es kein Angebot. Setze die Filter zurück oder versuche einen allgemeineren Suchbegriff.</p>
-        <button class="btn btn-gold" id="emptyReset" type="button">Alle Filter zurücksetzen</button>
-      </div>
-
-      <div class="load-more-wrap" id="loadMoreWrap" hidden>
-        <button class="btn btn-outline" id="loadMoreBtn" type="button">Mehr laden</button>
-        <p class="muted" id="loadMoreInfo"></p>
-      </div>
+      </header>
+      <div class="radar-grid" id="priceRadar"></div>
+      <p class="radar-foot">Verglichen werden nur Angebote mit gleichem Hersteller, gleichem Produktnamen und gleicher Schusszahl. Regionale Doppelungen desselben Händlers sind zusammengefasst. Preisangaben aus Prospekten und Onlineshops, ohne Gewähr.</p>
     </div>
   </section>
 
   <section class="section safety" id="sicherheit" aria-labelledby="safetyTitle">
-    <div class="container">
-      <div class="safety-grid">
-        <div class="safety-copy reveal">
-          <p class="eyebrow"><span class="eyebrow-line"></span>02 — Sicherheit</p>
-          <h2 id="safetyTitle" class="feature-title">Sicher <em>feiern.</em></h2>
-          <p class="section-lead">Feuerwerk ist schön – und eine Gefahr für alle, die es unterschätzen. Diese vier Regeln gelten in ganz Deutschland. Zusätzlich kann deine Stadt eigene Verbotszonen festlegen.</p>
-          <div class="law-links">
-            <a href="https://www.gesetze-im-internet.de/sprengv_1/__20.html" target="_blank" rel="noopener noreferrer">§ 20 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-            <a href="https://www.gesetze-im-internet.de/sprengv_1/__22.html" target="_blank" rel="noopener noreferrer">§ 22 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-            <a href="https://www.gesetze-im-internet.de/sprengv_1/__23.html" target="_blank" rel="noopener noreferrer">§ 23 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-          </div>
-        </div>
-        <div class="safety-cards">
-          <article class="safety-card reveal">
-            <div class="sc-top"><span class="sc-num">01</span><span class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 16V8l-2 1.5M15.2 8.3c-1.9 0-3.1 1.4-3.1 3.7s1.2 3.7 3.1 3.7 3.1-1.4 3.1-3.7-1.2-3.7-3.1-3.7Z"/></svg></span></div>
-            <h3>F2 erst ab 18 Jahren</h3>
-            <p>Batterien, Raketen, Böller, Fontänen und Sortimente der Klasse F2 sind Erwachsenensache. Jugendfeuerwerk der Klasse F1 ist ab 12 Jahren erlaubt – Eltern sollten trotzdem dabei sein.</p>
-          </article>
-          <article class="safety-card is-alert reveal">
-            <div class="sc-top"><span class="sc-num">02</span><span class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span></div>
-            <h3>Nur 29. bis 31. Dezember</h3>
-            <p>F2-Feuerwerk darf in Deutschland nur an diesen drei Tagen verkauft werden. Achtung: Viele Märkte schließen am 31.12. früher, und begehrte Batterien sind schnell vergriffen.</p>
-          </article>
-          <article class="safety-card reveal">
-            <div class="sc-top"><span class="sc-num">03</span><span class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span></div>
-            <h3>Abbrennen nur an Silvester</h3>
-            <p>F2 darf nur am 31.12. und 01.01. abgebrannt werden. Anleitung lesen, aus sicherem Abstand anzünden, nicht in der Hand halten und Kinder fernhalten. Blindgänger mindestens 20 Minuten liegen lassen.</p>
-          </article>
-          <article class="safety-card reveal">
-            <div class="sc-top"><span class="sc-num">04</span><span class="sc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></span></div>
-            <h3>Verbotszonen der Stadt beachten</h3>
-            <p>In der Nähe von Kirchen, Krankenhäusern, Kinder- und Altenheimen ist Feuerwerk ganzjährig verboten. Viele Städte sperren zusätzlich Innenstädte, Bahnhöfe oder ganze Straßenzüge – prüfe die Regeln deiner Stadt vor Silvester.</p>
-          </article>
+    <div class="container safety-layout">
+      <div class="safety-head reveal">
+        <p class="section-kicker">Sicherheit</p>
+        <h2 id="safetyTitle">Bevor du anzündest.</h2>
+        <p class="section-lead">Feuerwerk ist schön – und gefährlich, wenn man es unterschätzt. Vier Regeln gelten in ganz Deutschland. Deine Stadt kann zusätzlich eigene Verbotszonen festlegen.</p>
+        <div class="law-links">
+          <a href="https://www.gesetze-im-internet.de/sprengv_1/__20.html" target="_blank" rel="noopener noreferrer">§ 20 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://www.gesetze-im-internet.de/sprengv_1/__22.html" target="_blank" rel="noopener noreferrer">§ 22 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
+          <a href="https://www.gesetze-im-internet.de/sprengv_1/__23.html" target="_blank" rel="noopener noreferrer">§ 23 SprengV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
         </div>
       </div>
+      <ol class="rules reveal">
+        <li class="rule">
+          <span class="rule-num">01</span>
+          <div><h3>F2 erst ab 18 Jahren</h3><p>Batterien, Raketen, Böller, Fontänen und Sortimente der Klasse F2 sind Erwachsenensache. Jugendfeuerwerk der Klasse F1 ist ab 12 Jahren erlaubt – Eltern sollten trotzdem dabei sein.</p></div>
+        </li>
+        <li class="rule is-alert">
+          <span class="rule-num">02</span>
+          <div><h3>Nur 29. bis 31. Dezember</h3><p>F2-Feuerwerk darf in Deutschland nur an diesen drei Tagen verkauft werden. Achtung: Viele Märkte schließen am 31.12. früher, und begehrte Batterien sind schnell vergriffen.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">03</span>
+          <div><h3>Abbrennen nur an Silvester</h3><p>F2 darf nur am 31.12. und 01.01. abgebrannt werden. Anleitung lesen, aus sicherem Abstand anzünden, nicht in der Hand halten und Kinder fernhalten. Blindgänger mindestens 20 Minuten liegen lassen.</p></div>
+        </li>
+        <li class="rule">
+          <span class="rule-num">04</span>
+          <div><h3>Verbotszonen der Stadt beachten</h3><p>In der Nähe von Kirchen, Krankenhäusern, Kinder- und Altenheimen ist Feuerwerk ganzjährig verboten. Viele Städte sperren zusätzlich Innenstädte, Bahnhöfe oder ganze Straßenzüge – prüfe die Regeln deiner Stadt vor Silvester.</p></div>
+        </li>
+      </ol>
     </div>
   </section>
+
   <section class="section transparency" id="transparenz" aria-labelledby="transparencyTitle">
     <div class="container">
       <header class="section-head reveal">
         <div>
-          <p class="eyebrow"><span class="eyebrow-line"></span>03 — Transparenz</p>
-          <h2 id="transparencyTitle">Zahlen, die <em>stimmen.</em></h2>
+          <p class="section-kicker">Daten &amp; Methodik</p>
+          <h2 id="transparencyTitle">Was hier steht – und was nicht.</h2>
         </div>
-        <p class="section-lead">Wir haben nicht geraten, sondern nachgelesen: in Prospekten, auf Händlerseiten und in Produktdatenbanken. Was sich nicht belegen ließ, steht als „unbekannt“ im Katalog – und genau so in der Lückenliste.</p>
+        <p class="section-lead">Wir haben nicht geraten, sondern nachgelesen: in Prospekten, auf Händlerseiten und in Produktdatenbanken. Was sich nicht belegen ließ, steht als „unbekannt“ im Katalog – und in der Lückenliste.</p>
       </header>
 
       <div class="stats-row reveal">
@@ -270,10 +313,10 @@
               <tbody id="retailerTableBody"></tbody>
             </table>
           </div>
-          <p class="method-note"><strong>So wurde gearbeitet:</strong> Grundlage sind die offiziellen Prospekte und Händlerseiten zur Saison 2026/27 (Abruf 29.12.2026) sowie die öffentliche PyroBuddy-Datenbank als technisches Gerüst. Jeder Effekttext und jede Preisspanne wurde stichprobenartig gegen die Quelle geprüft. Produktbilder wurden nicht übernommen: Alle Illustrationen sind eigene SVG-Grafiken.</p>
+          <p class="method-note"><strong>So wurde gearbeitet:</strong> Grundlage sind die offiziellen Prospekte und Händlerseiten zur Saison 2026/27 (Abruf 29.12.2026) sowie die öffentliche PyroBuddy-Datenbank als technisches Gerüst. Effekttexte und Preisspannen wurden stichprobenartig gegen die Quelle geprüft. Produktbilder wurden nicht übernommen: Alle Illustrationen sind eigene SVG-Grafiken.</p>
         </div>
         <div class="reveal">
-          <div class="trans-block" style="margin-bottom:28px">
+          <div class="trans-block">
             <h3>Bekannte Lücken</h3>
             <p>Diese Angaben fehlen oder sind unsicher. Sie sind im Katalog sichtbar markiert, nicht stillschweigend ergänzt.</p>
             <ul class="gaps-list" id="gapsList"></ul>
@@ -293,14 +336,14 @@
   <div class="container">
     <div class="footer-top">
       <div class="footer-brand">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.2c.7 6.2 4 9.5 10.2 10.2v1.2c-6.2.7-9.5 4-10.2 10.2h-1.2C10.1 16.6 6.8 13.3.6 12.6v-1.2C6.8 10.7 10.1 7.4 10.8 1.2H12Z"/></svg></span>
-        <p><strong>Silvester 2026</strong>Interaktiver Feuerwerkskatalog · Stand 29.12.2026</p>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5c.6 5.8 3.7 8.9 9.5 9.5v1c-5.8.6-8.9 3.7-9.5 9.5h-1c-.6-5.8-3.7-8.9-9.5-9.5v-1c5.8-.6 8.9-3.7 9.5-9.5h1Z"/></svg></span>
+        <p><strong>Silvester 2026</strong>Feuerwerkskatalog · Stand 29.12.2026</p>
       </div>
       <nav class="footer-links" aria-label="Footer-Navigation">
-        <a href="#katalog">Katalog</a>
-        <a href="#preisvergleich-teaser" data-open-compare>Preisvergleich</a>
+        <a href="#katalog">Bühne</a>
+        <a href="#preisvergleich">Preisradar</a>
         <a href="#sicherheit">Sicherheit</a>
-        <a href="#transparenz">Transparenz &amp; Quellen</a>
+        <a href="#transparenz">Daten &amp; Quellen</a>
         <a href="#top">Nach oben</a>
       </nav>
     </div>
@@ -321,6 +364,10 @@
     </div>
     <div class="drawer-body" id="listBody"></div>
     <div class="drawer-foot" id="listFoot" hidden>
+      <button class="btn btn-primary drawer-show" id="listShowBtn" type="button">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7L8 5Z"/></svg>
+        Meine Auswahl als Show abspielen
+      </button>
       <label class="switch">
         <input type="checkbox" id="cardToggle">
         <span class="switch-ui" aria-hidden="true"></span>
@@ -359,12 +406,12 @@
       <button class="icon-btn" id="compareClose" type="button" aria-label="Preisvergleich schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="compare-toolbar">
-      <label class="search-wrap" for="compareSearch">
+      <label class="search" for="compareSearch">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
         <span class="sr-only">Vergleich durchsuchen</span>
         <input id="compareSearch" type="search" placeholder="Vergleich durchsuchen …" autocomplete="off" spellcheck="false">
       </label>
-      <label class="select-wrap" for="compareSort">
+      <label class="sort-wrap" for="compareSort">
         <span class="sr-only">Sortierung Preisvergleich</span>
         <select id="compareSort">
           <option value="saving-desc">Größte Ersparnis</option>
@@ -377,13 +424,40 @@
     </div>
     <div class="compare-scroll" id="compareScroll">
       <div id="compareList"></div>
-      <div class="compare-more" id="compareMoreWrap" hidden><button class="btn btn-outline" id="compareMore" type="button">Weitere Vergleiche anzeigen</button></div>
+      <div class="compare-more" id="compareMoreWrap" hidden><button class="btn btn-quiet" id="compareMore" type="button">Weitere Vergleiche anzeigen</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Vollbild-Show -->
+<div class="overlay cinema-overlay" id="cinema" hidden>
+  <div class="cinema" role="dialog" aria-modal="true" aria-label="Feuerwerk-Show">
+    <canvas id="cinemaCanvas" aria-hidden="true"></canvas>
+    <div class="cinema-top">
+      <span class="cinema-brand">Silvester 2026 · Show</span>
+      <div class="cinema-top-actions">
+        <span class="cinema-counter" id="cinemaCounter">01 / 12</span>
+        <button class="icon-btn" id="cinemaClose" type="button" aria-label="Show schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+      </div>
+    </div>
+    <div class="cinema-bottom">
+      <div class="cinema-copy">
+        <h3 id="cinemaName">—</h3>
+        <p id="cinemaMeta">—</p>
+        <p class="cinema-hint" id="cinemaHint"></p>
+      </div>
+      <div class="cinema-controls">
+        <button type="button" class="cinema-btn" id="cinemaPrev" aria-label="Vorheriges Feuerwerk">←</button>
+        <button type="button" class="cinema-btn" id="cinemaPause" aria-pressed="false">Pause</button>
+        <button type="button" class="cinema-btn" id="cinemaNext" aria-label="Nächstes Feuerwerk">→</button>
+      </div>
+      <div class="cinema-progress" aria-hidden="true"><i id="cinemaBar"></i></div>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<button class="back-top" id="backTop" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<button class="back-top" id="backTop" type="button" aria-label="Nach oben scrollen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m0 0-6 6m6-6 6 6"/></svg></button>
 
 <script id="catalog-data" type="application/json">/*__DATA__*/</script>
 <script>

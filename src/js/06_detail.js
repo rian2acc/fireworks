@@ -122,9 +122,9 @@ function detailHTML(it) {
       ${tiles.map(t => detailTile(t[0], t[1], t[2])).join('')}
     </dl>
     <div class="detail-actions">
-      <button class="btn btn-gold" id="detailBookmarkBtn" type="button" data-detail-bookmark="${esc(it.id)}" aria-pressed="${inList}" aria-label="${bmText}: ${esc(it.name)}">${inList ? ICON.bookmarkFill : ICON.bookmark}<span>${bmText}</span></button>
-      <a class="btn btn-outline" href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">Quelle öffnen ${ICON.ext}</a>
-      ${detailUrl !== '#' ? `<a class="btn btn-ghost" href="${esc(detailUrl)}" target="_blank" rel="noopener noreferrer">Produktdaten ${ICON.ext}</a>` : ''}
+      <button class="btn btn-primary" id="detailBookmarkBtn" type="button" data-detail-bookmark="${esc(it.id)}" aria-pressed="${inList}" aria-label="${bmText}: ${esc(it.name)}">${inList ? ICON.bookmarkFill : ICON.bookmark}<span>${bmText}</span></button>
+      <a class="btn btn-quiet" href="${esc(srcUrl)}" target="_blank" rel="noopener noreferrer">Quelle öffnen ${ICON.ext}</a>
+      ${detailUrl !== '#' ? `<a class="btn btn-quiet" href="${esc(detailUrl)}" target="_blank" rel="noopener noreferrer">Produktdaten ${ICON.ext}</a>` : ''}
     </div>
     <p class="detail-foot">Abgerufen am ${esc(META.retrieved)}. Preise ohne Gewähr, solange der Vorrat reicht. App-/Card-Preise gelten nur mit dem jeweiligen Programm.${it.articleNo ? ' Artikelnummer: ' + esc(it.articleNo) + '.' : ''}</p>
   </div>`;
@@ -178,6 +178,7 @@ function openDetail(id) {
       preview.canvas = canvas;
       preview.ctx = canvas.getContext('2d', { alpha: false });
       preview.raf = 0;
+      if (preview.bindResizeObserver) preview.bindResizeObserver();
     }
     preview.reduced = prefersReduced;
     preview.paused = false;
