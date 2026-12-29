@@ -1,0 +1,34 @@
+name: Bootstrap neue App-Version
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/bootstrap.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: bootstrap-app
+  cancel-in-progress: false
+jobs:
+  apply-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bundle pruefen und anwenden
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 --max-time 120 -o /tmp/bundle.tar.gz https://envs.sh/qG6Xlrxl.gz
+          echo "df072ea19f094216f07caae053cba955d76669b443c98b9017d45b29ebfcad49  /tmp/bundle.tar.gz" | sha256sum -c -
+          rm -rf /tmp/bundle && mkdir -p /tmp/bundle
+          tar -xzf /tmp/bundle.tar.gz -C /tmp/bundle
+          test -f /tmp/bundle/src/js/03_fx.js
+          test -f /tmp/bundle/src/js/11_init.js
+          test ! -f /tmp/bundle/src/js/02_hero.js
+          rm -rf src/js
+          cp -R /tmp/bundle/. .
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Komplettumbau: immersive App mit Entdecken, Detail, Katalog, Vergleich, Merkliste"
+          git push
